@@ -120,6 +120,7 @@ if (!onlyFrames) {
     ],
     { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }
   );
+  if (res.error) throw new Error(`could not run ffmpeg: ${res.error.message}`);
   if (res.status !== 0) {
     if (res.stdout) console.log(res.stdout.slice(-2000));
     if (res.stderr) console.log(res.stderr.slice(-2000));
