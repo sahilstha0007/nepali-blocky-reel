@@ -1,0 +1,65 @@
+name: Render Reel
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'timeline.json'
+      - 'scene.js'
+      - 'render.mjs'
+      - '.github/workflows/render.yml'
+  schedule:
+    # 21:15 UTC = 03:00 NPT next day, so the render is waiting when you wake up
+    - cron: '15 21 * * *'
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Render frames and mux
+        run: |
+          node render.mjs 2>&1 | tail -20
+        id: render
+
+      - name: Probe output
+        run: |
+          ffprobe -v error -show_entries format=duration,size \
+            -show_entries stream=codec_name,width,height \
+            -of default=nw=1 nepali_tole_reel.mp4 | tee probe.txt
+
+      - name: Upload video
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ github.run_number }}
+          path: |
+            nepali_tole_reel.mp4
+            probe.txt
+          retention-days: 30
+          if-no-files-found: error

@@ -1,0 +1,337 @@
+{
+  "fps": 30,
+  "duration": 18.0,
+  "total_frames": 540,
+  "segments": [
+    {
+      "id": "hook_1",
+      "shot": "HOME_WIDE",
+      "nepali": "हरेक बिहान मेरो कोठा ३ डिग्री चिसो हुन्छ।",
+      "start": 0.0,
+      "end": 2.6,
+      "chunks": [
+        {
+          "start": 0.0,
+          "end": 2.6,
+          "words": [
+            {
+              "word": "Every",
+              "start": 0.0,
+              "end": 0.35
+            },
+            {
+              "word": "morning",
+              "start": 0.35,
+              "end": 0.75
+            },
+            {
+              "word": "my",
+              "start": 0.75,
+              "end": 0.95
+            },
+            {
+              "word": "room",
+              "start": 0.95,
+              "end": 1.25
+            },
+            {
+              "word": "is",
+              "start": 1.25,
+              "end": 1.4
+            },
+            {
+              "word": "3",
+              "start": 1.4,
+              "end": 1.6
+            },
+            {
+              "word": "degrees",
+              "start": 1.6,
+              "end": 2.05
+            },
+            {
+              "word": "cold.",
+              "start": 2.05,
+              "end": 2.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "setup_1",
+      "shot": "CROWD_CHANT",
+      "nepali": "म घण्टी बज्ने थाप्लामा सुत्छु।",
+      "start": 2.7,
+      "end": 4.9,
+      "chunks": [
+        {
+          "start": 2.7,
+          "end": 4.9,
+          "words": [
+            {
+              "word": "I",
+              "start": 2.7,
+              "end": 2.85
+            },
+            {
+              "word": "sleep",
+              "start": 2.85,
+              "end": 3.2
+            },
+            {
+              "word": "with",
+              "start": 3.2,
+              "end": 3.45
+            },
+            {
+              "word": "a",
+              "start": 3.45,
+              "end": 3.55
+            },
+            {
+              "word": "hammer",
+              "start": 3.55,
+              "end": 4.1
+            },
+            {
+              "word": "by",
+              "start": 4.1,
+              "end": 4.25
+            },
+            {
+              "word": "the",
+              "start": 4.25,
+              "end": 4.4
+            },
+            {
+              "word": "alarm.",
+              "start": 4.4,
+              "end": 4.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gag_1",
+      "shot": "FACEOFF_2SHOT",
+      "nepali": "घण्टी बज्यो, हथौडा चल्यो।",
+      "start": 5.0,
+      "end": 7.2,
+      "chunks": [
+        {
+          "start": 5.0,
+          "end": 7.2,
+          "words": [
+            {
+              "word": "The",
+              "start": 5.0,
+              "end": 5.2
+            },
+            {
+              "word": "alarm",
+              "start": 5.2,
+              "end": 5.7
+            },
+            {
+              "word": "rings,",
+              "start": 5.7,
+              "end": 6.1
+            },
+            {
+              "word": "the",
+              "start": 6.1,
+              "end": 6.25
+            },
+            {
+              "word": "hammer",
+              "start": 6.25,
+              "end": 6.8
+            },
+            {
+              "word": "goes.",
+              "start": 6.8,
+              "end": 7.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escalate_1",
+      "shot": "CROWD_CHANT",
+      "nepali": "अनि मैले हथौडा पनि भाँचें।",
+      "start": 7.3,
+      "end": 9.4,
+      "chunks": [
+        {
+          "start": 7.3,
+          "end": 9.4,
+          "words": [
+            {
+              "word": "And",
+              "start": 7.3,
+              "end": 7.5
+            },
+            {
+              "word": "I",
+              "start": 7.5,
+              "end": 7.6
+            },
+            {
+              "word": "broke",
+              "start": 7.6,
+              "end": 8.0
+            },
+            {
+              "word": "that",
+              "start": 8.0,
+              "end": 8.25
+            },
+            {
+              "word": "hammer",
+              "start": 8.25,
+              "end": 8.9
+            },
+            {
+              "word": "too.",
+              "start": 8.9,
+              "end": 9.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "turn_1",
+      "shot": "SILENCE_WIDE",
+      "nepali": "अब म घडीमा नै सुत्छु।",
+      "start": 9.5,
+      "end": 11.8,
+      "chunks": [
+        {
+          "start": 9.5,
+          "end": 11.8,
+          "words": [
+            {
+              "word": "Now",
+              "start": 9.5,
+              "end": 9.8
+            },
+            {
+              "word": "I",
+              "start": 9.8,
+              "end": 9.9
+            },
+            {
+              "word": "sleep",
+              "start": 9.9,
+              "end": 10.3
+            },
+            {
+              "word": "inside",
+              "start": 10.3,
+              "end": 10.75
+            },
+            {
+              "word": "the",
+              "start": 10.75,
+              "end": 10.9
+            },
+            {
+              "word": "clock.",
+              "start": 10.9,
+              "end": 11.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "payoff_1",
+      "shot": "TWIST_ECU",
+      "nepali": "र मैले ताल्चा लगाएँ।",
+      "start": 11.9,
+      "end": 14.2,
+      "chunks": [
+        {
+          "start": 11.9,
+          "end": 14.2,
+          "words": [
+            {
+              "word": "And",
+              "start": 11.9,
+              "end": 12.1
+            },
+            {
+              "word": "I",
+              "start": 12.1,
+              "end": 12.2
+            },
+            {
+              "word": "locked",
+              "start": 12.2,
+              "end": 12.7
+            },
+            {
+              "word": "it",
+              "start": 12.7,
+              "end": 12.85
+            },
+            {
+              "word": "from",
+              "start": 12.85,
+              "end": 13.2
+            },
+            {
+              "word": "outside.",
+              "start": 13.2,
+              "end": 14.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cta_1",
+      "shot": "CTA_WIDE",
+      "nepali": "तपाईंको कोठा कति चिसो छ?",
+      "start": 14.3,
+      "end": 18.0,
+      "chunks": [
+        {
+          "start": 14.3,
+          "end": 18.0,
+          "words": [
+            {
+              "word": "How",
+              "start": 14.3,
+              "end": 14.6
+            },
+            {
+              "word": "cold",
+              "start": 14.6,
+              "end": 15.0
+            },
+            {
+              "word": "is",
+              "start": 15.0,
+              "end": 15.15
+            },
+            {
+              "word": "your",
+              "start": 15.15,
+              "end": 15.5
+            },
+            {
+              "word": "room?",
+              "start": 15.5,
+              "end": 18.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
