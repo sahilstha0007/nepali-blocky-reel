@@ -44,12 +44,15 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Render frames and mux
-        run: |
-          node render.mjs 2>&1 | tail -20
         id: render
+        run: |
+          set -o pipefail
+          node render.mjs 2>&1 | tail -40
 
       - name: Probe output
         run: |
+          set -o pipefail
+          test -s nepali_tole_reel.mp4 || { echo "::error::no video produced"; exit 1; }
           ffprobe -v error -show_entries format=duration,size \
             -show_entries stream=codec_name,width,height \
             -of default=nw=1 nepali_tole_reel.mp4 | tee probe.txt

@@ -97,6 +97,10 @@ server.close();
 console.log(`Finished rendering ${list.length} frames in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
 
 if (!onlyFrames) {
+  const frameFiles = fs.readdirSync(framesDir).filter(f => f.endsWith('.png'));
+  if (frameFiles.length !== info.totalFrames) {
+    throw new Error(`expected ${info.totalFrames} frames, found ${frameFiles.length}`);
+  }
   const outMp4 = path.join(ROOT, 'nepali_tole_reel.mp4');
   const res = spawnSync(
     'ffmpeg',
@@ -114,8 +118,12 @@ if (!onlyFrames) {
       '-shortest',
       outMp4,
     ],
-    { stdio: 'inherit' }
+    { encoding: 'utf8' }
   );
-  if (res.status !== 0) throw new Error('ffmpeg encoding failed');
+  if (res.status !== 0) {
+    if (res.stdout) console.log(res.stdout.slice(-2000));
+    if (res.stderr) console.log(res.stderr.slice(-2000));
+    throw new Error(`ffmpeg encoding failed (exit ${res.status})`);
+  }
   console.log('Muxed final video:', outMp4);
 }
