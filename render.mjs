@@ -52,18 +52,30 @@ function findChrome() {
   throw new Error('No Chromium found. Run: npx playwright install chromium');
 }
 
+function ffmpegHasEncoder(bin) {
+  try {
+    const r = spawnSync(bin, ['-hide_banner', '-encoders'], { encoding: 'utf8', maxBuffer: 32 << 20 });
+    return typeof r.stdout === 'string' && /libx264/.test(r.stdout);
+  } catch { return false; }
+}
+
 function findFfmpeg() {
+  // 1. explicit override
   if (process.env.FFMPEG && fs.existsSync(process.env.FFMPEG)) return process.env.FFMPEG;
+  // 2. PATH — the static build installed by CI lands here
+  for (const p of (process.env.PATH || '').split(path.delimiter)) {
+    const c = path.join(p, 'ffmpeg');
+    if (fs.existsSync(c) && ffmpegHasEncoder(c)) return c;
+  }
+  // 3. Playwright's cache last: it ships a screen-recording build with no libx264
   const cache = path.join(os.homedir(), '.cache', 'ms-playwright');
   if (fs.existsSync(cache)) {
     for (const d of readdirSync(cache).filter(d => d.startsWith('ffmpeg-')).sort().reverse()) {
-      for (const rel of ['ffmpeg-linux', 'ffmpeg-linux.zip']) {
-        const c = path.join(cache, d, rel);
-        if (fs.existsSync(c) && rel === 'ffmpeg-linux') return c;
-      }
+      const c = path.join(cache, d, 'ffmpeg-linux');
+      if (fs.existsSync(c) && ffmpegHasEncoder(c)) return c;
     }
   }
-  return 'ffmpeg';
+  throw new Error('No full ffmpeg (with libx264) found. Install one or set $FFMPEG.');
 }
 
 const browser = await puppeteer.launch({
