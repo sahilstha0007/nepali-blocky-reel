@@ -118,7 +118,7 @@ if (!onlyFrames) {
       '-shortest',
       outMp4,
     ],
-    { encoding: 'utf8' }
+    { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }
   );
   if (res.status !== 0) {
     if (res.stdout) console.log(res.stdout.slice(-2000));
