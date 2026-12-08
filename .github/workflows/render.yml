@@ -43,6 +43,20 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
+      - name: Install a full ffmpeg
+        run: |
+          set -euo pipefail
+          # ubuntu-latest has no ffmpeg; apt deadlocks against the Playwright lock.
+          # A static build from johnvansickle avoids apt entirely.
+          URL=https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
+          curl -fsSL "$URL" -o /tmp/ffmpeg.tar.xz
+          tar -xJf /tmp/ffmpeg.tar.xz -C /tmp
+          install -m 0755 /tmp/ffmpeg-*-static/ffmpeg /usr/local/bin/ffmpeg
+          install -m 0755 /tmp/ffmpeg-*-static/ffprobe /usr/local/bin/ffprobe
+          ffmpeg -hide_banner -version | head -1
+          ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264 && echo "libx264 OK"
+          ffmpeg -hide_banner -demuxers 2>/dev/null | grep -q image2 && echo "image2 OK"
+
       - name: Render frames and mux
         id: render
         run: |
