@@ -52,6 +52,20 @@ function findChrome() {
   throw new Error('No Chromium found. Run: npx playwright install chromium');
 }
 
+function findFfmpeg() {
+  if (process.env.FFMPEG && fs.existsSync(process.env.FFMPEG)) return process.env.FFMPEG;
+  const cache = path.join(os.homedir(), '.cache', 'ms-playwright');
+  if (fs.existsSync(cache)) {
+    for (const d of readdirSync(cache).filter(d => d.startsWith('ffmpeg-')).sort().reverse()) {
+      for (const rel of ['ffmpeg-linux', 'ffmpeg-linux.zip']) {
+        const c = path.join(cache, d, rel);
+        if (fs.existsSync(c) && rel === 'ffmpeg-linux') return c;
+      }
+    }
+  }
+  return 'ffmpeg';
+}
+
 const browser = await puppeteer.launch({
   executablePath: findChrome(),
   headless: true,
@@ -96,6 +110,9 @@ await browser.close();
 server.close();
 console.log(`Finished rendering ${list.length} frames in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
 
+const FFMPEG_BIN = findFfmpeg();
+console.log('ffmpeg:', FFMPEG_BIN);
+
 if (!onlyFrames) {
   const frameFiles = fs.readdirSync(framesDir).filter(f => f.endsWith('.png'));
   if (frameFiles.length !== info.totalFrames) {
@@ -103,7 +120,7 @@ if (!onlyFrames) {
   }
   const outMp4 = path.join(ROOT, 'nepali_tole_reel.mp4');
   const res = spawnSync(
-    'ffmpeg',
+    FFMPEG_BIN,
     [
       '-y',
       '-loglevel', 'error',
